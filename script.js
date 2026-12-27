@@ -112,6 +112,67 @@ document.addEventListener('DOMContentLoaded', () => {
             lightbox.style.display = 'none';
         }
     });
+    // 3. REDIRECCIÓN DESDE EL AVISO DEL SHOWREEL A LAS ESCENAS
+    const scrollToScenesBtn = document.getElementById('scroll-to-scenes-btn');
+    const scenesSection = document.querySelector('.languages-grid');
+
+    if (scrollToScenesBtn && scenesSection) {
+        scrollToScenesBtn.addEventListener('click', () => {
+            switchTab('videos');
+            setTimeout(() => {
+                scenesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        });
+    }
+
+    // 4. MODAL DE CONTACTO
+    const openContactBtn = document.getElementById('open-contact-modal');
+    const contactModal = document.getElementById('contact-modal');
+    const closeContactBtn = document.getElementById('close-contact-modal');
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyFeedback = document.getElementById('copy-feedback');
+
+    function closeContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.remove('open');
+        contactModal.setAttribute('aria-hidden', 'true');
+    }
+
+    if (openContactBtn && contactModal) {
+        openContactBtn.addEventListener('click', () => {
+            contactModal.classList.add('open');
+            contactModal.setAttribute('aria-hidden', 'false');
+        });
+    }
+
+    if (closeContactBtn) {
+        closeContactBtn.addEventListener('click', closeContactModal);
+    }
+
+    if (contactModal) {
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) closeContactModal();
+        });
+    }
+
+    if (copyEmailBtn && copyFeedback) {
+        copyEmailBtn.addEventListener('click', async () => {
+            const email = copyEmailBtn.getAttribute('data-email') || '';
+            try {
+                await navigator.clipboard.writeText(email);
+                copyFeedback.textContent = 'Correo copiado al portapapeles.';
+            } catch {
+                copyFeedback.textContent = `Correo: ${email}`;
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (lightbox) lightbox.style.display = 'none';
+            closeContactModal();
+        }
+    });
 });
 // AVISO A DISCORD (100% RESPETUOSO CON LA PRIVACIDAD Y SIN DUPLICADOS)
 (function notificardiscord() {
