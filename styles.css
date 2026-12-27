@@ -405,8 +405,6 @@ footer {
         font-size: 0.82rem;
     }
 
-    .btn-contact { display: none; } /* Oculto en menú móvil para ahorrar espacio */
-
     .hero-cinematic { min-height: 60vh; border-radius: 16px; }
     .hero-body { padding: 25px 15px; }
 
