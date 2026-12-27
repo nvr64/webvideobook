@@ -26,7 +26,7 @@
                 <li><button class="nav-btn" data-tab="sobre-mi">Experiencia & Sobre Mí</button></li>
             </ul>
         </nav>
-        <a href="mailto:tuemail@ejemplo.com" class="btn btn-contact">Contactar</a>
+        <button type="button" class="btn btn-contact" id="open-contact-modal">Contactar</button>
     </header>
 
     <main class="main-content">
@@ -38,12 +38,14 @@
 
             <!-- BLOQUE SUPERIOR: SHOWREEL + FOTOS DESTACADAS -->
             <div class="reel-showcase-layout">
-                <div class="featured-video-card">
-                    <h3>Showreel Principal (2026)</h3>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube-nocookie.com/embed/wVOPm8Ji1EA?vq=hd1080&rel=0&modestbranding=1" title="Showreel Principal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
+                <div class="featured-video-card showreel-placeholder">
+                <h3>Showreel Principal (2026)</h3>
+                <div class="showreel-notice">
+                    <span class="badge">En preparación</span>
+                    <p>El showreel general aún está en montaje. Mientras tanto, puedes revisar directamente todas las escenas y monólogos por idioma.</p>
+                    <button type="button" class="btn btn-primary" id="scroll-to-scenes-btn">Ir a las escenas</button>
                 </div>
+            </div>
 
                 <aside class="reel-side-photos">
                     <div class="card photo-card compact-photo">
@@ -331,7 +333,20 @@
         <span class="lightbox-close">&times;</span>
         <img class="lightbox-img" id="lightbox-img" src="" alt="Vista ampliada">
     </div>
-
+    <!-- Modal Contacto -->
+    <div id="contact-modal" class="contact-modal" aria-hidden="true">
+        <div class="contact-modal-card">
+            <button type="button" class="contact-modal-close" id="close-contact-modal" aria-label="Cerrar contacto">&times;</button>
+            <h3>Contacto directo</h3>
+            <p>Nicolás Vaz-Romero Porter · Representación y castings</p>
+            <div class="contact-actions">
+                <a href="mailto:nicolasvrpactor@gmail.com?subject=Contacto%20Videobook%20-%20Nicol%C3%A1s%20Vaz-Romero" class="btn btn-primary">Enviar Email</a>
+                <a href="https://wa.me/34626947401?text=Hola%20Nicol%C3%A1s,%20he%20visto%20tu%20videobook." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp</a>
+                <button type="button" class="btn btn-secondary" id="copy-email-btn" data-email="nicolasvrpactor@gmail.com">Copiar correo</button>
+            </div>
+            <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+    </div>
     <footer>
         <p>&copy; 2026 Nicolás Vaz-Romero Porter. Todos los derechos reservados.</p>
     </footer>
